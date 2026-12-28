@@ -1,0 +1,26 @@
+PYTHON DATA CLEANING AND REPORT
+====================================
+Generated: 2026-12-28 16:12:59
+
+Original rows: 7
+Rows after cleaning: 6
+Duplicate rows removed: 1
+Invalid age values changed to blank: 1
+Invalid marks values changed to blank: 1
+Missing/blank names: 0
+
+SUMMARY
+-------
+Valid age count: 4
+Average age: 19.50
+Valid marks count: 5
+Average marks: 82.80
+Highest marks: 91
+Lowest marks: 72
+
+RECORDS BY CITY
+---------------
+Bengaluru: 2
+Dharwad: 1
+Mysuru: 2
+Vijayapura: 1
