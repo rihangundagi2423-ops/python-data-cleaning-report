@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataClean Pro | CSV Cleaning Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">DataClean<span>Pro.</span></div>
+    <div class="nav-tag">PYTHON DATA TOOL</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">SMART DATA MANAGEMENT</span>
+        <h1>Clean Your Data.<br><span>Trust Your Results.</span></h1>
+        <p>Upload your CSV file, remove duplicate records and invalid values, and generate a clean data report in seconds.</p>
+    </section>
+
+    <section class="upload-card">
+        <div class="section-heading">
+            <h2>Upload Your Dataset</h2>
+            <p>Select a CSV file to begin cleaning.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            <label class="upload-area" for="file">
+                <div class="upload-icon">↑</div>
+                <strong>Choose your CSV file</strong>
+                <span>Click here to browse your files</span>
+                <input type="file" id="file" name="file" accept=".csv" required>
+            </label>
+            <button type="submit">Clean My Data →</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+    </section>
+
+    {% if stats %}
+    <section class="results">
+        <div class="section-heading">
+            <span class="eyebrow">ANALYSIS COMPLETE</span>
+            <h2>Your Data Cleaning Report</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Original Rows</span>
+                <h3>{{ stats.original }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Cleaned Rows</span>
+                <h3>{{ stats.cleaned }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Duplicates Removed</span>
+                <h3>{{ stats.duplicates }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Invalid Age</span>
+                <h3>{{ stats.invalid_age }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Invalid Marks</span>
+                <h3>{{ stats.invalid_marks }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Average Marks</span>
+                <h3>{{ stats.average }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Highest Marks</span>
+                <h3>{{ stats.highest }}</h3>
+            </div>
+            <div class="stat-card">
+                <span>Lowest Marks</span>
+                <h3>{{ stats.lowest }}</h3>
+            </div>
+        </div>
+
+        <div class="download-card">
+            <div>
+                <h3>Your cleaned file is ready!</h3>
+                <p>Download the processed CSV dataset.</p>
+            </div>
+            <a id="downloadBtn" href="#">Download CSV ↓</a>
+        </div>
+    </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    <p>DataClean Pro · Python Mini Project · Data Cleaning & Reporting</p>
+</footer>
+
+{% if cleaned_csv %}
+<script>
+    const cleanedData = {{ cleaned_csv | tojson }};
+    document.getElementById("downloadBtn").href =
+        URL.createObjectURL(new Blob([cleanedData], {type: "text/csv"}));
+    document.getElementById("downloadBtn").download = "cleaned_data.csv";
+</script>
+{% endif %}
+
+</body>
+</html>
